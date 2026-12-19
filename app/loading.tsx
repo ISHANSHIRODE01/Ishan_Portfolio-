@@ -1,5 +1,3 @@
-import Loading from '@/components/Loading';
-
-export default function LoadingPage() {
-  return <Loading />;
+export default function Loading() {
+  return <main id="main" className="wrap error-page" role="status">Loading…</main>;
 }

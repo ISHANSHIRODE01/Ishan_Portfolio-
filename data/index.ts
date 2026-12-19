@@ -87,9 +87,9 @@ const rawProjects: Project[] = [
     caseStudy: {
       overview: {
         summary: "Built a hybrid-retrieval pipeline (FAISS + BM25 + Sentence Transformers) over 5,000+ research documents, with cross-encoder re-ranking behind a FastAPI service to reduce hallucinations and improve answer relevance.",
-        problem: "Base LLMs can hallucinate when answering questions over dense research documents not present in their training data.",
+        problem: "When a researcher asks about a paper, a plausible answer is only useful if they can check it against the source.",
         businessContext: "Large research document collections are hard to search manually without missing relevant context.",
-        technicalContext: "Combined dense vector retrieval (FAISS + Sentence Transformers) with sparse keyword retrieval (BM25) and cross-encoder re-ranking behind a FastAPI service.",
+        technicalContext: "I built a FastAPI service that searches both exact terms and related concepts, then streams answers with references to the original papers.",
       },
       architecture: {
         visualPipeline: "Research Documents → Sentence Transformers → FAISS + BM25 → Cross-Encoder Re-Ranking → FastAPI",
@@ -101,7 +101,7 @@ const rawProjects: Project[] = [
         dataFlow: [
           "5,000+ research documents are indexed into FAISS and BM25.",
           "User queries retrieve candidate chunks from both FAISS and BM25.",
-          "A cross-encoder re-ranks the retrieved candidates before passing context to the FastAPI response pipeline.",
+          "A cross-encoder scores the matches. The best passages go to Llama 3 and the API streams the answer with paper titles and IDs.",
         ],
         infrastructure: {
           models: "Sentence Transformers, Cross-Encoder",
@@ -121,7 +121,7 @@ const rawProjects: Project[] = [
         },
         {
           decision: "Cross-Encoder Re-Ranking",
-          rationale: "Re-ranking retrieved candidates improves answer relevance and reduces hallucinations.",
+          rationale: "Scoring every passage against a question is costly. I run the cross-encoder only on the shortlist from the two indexes.",
         },
       ],
       implementation: {
@@ -158,37 +158,37 @@ const rawProjects: Project[] = [
   {
     id: 2,
     title: "DriftGuard-ML",
-    des: "Built an ML monitoring platform with drift detection (KS-Test, Chi-Square) and an automated champion-challenger retraining pipeline, reducing MAE by 26% and improving R2 by 16%.",
+    des: "Built a model monitor and retraining pipeline that improved minority-class F1 by 28.2% on ELEC2.",
     img: "/mlops_driftguard_system.png",
-    iconLists: ["Python", "MongoDB", "MLOps"],
+    iconLists: ["Python", "scikit-learn", "MLflow"],
     link: "https://github.com/ISHANSHIRODE01/DriftGuard-ML",
     githubLink: "https://github.com/ISHANSHIRODE01/DriftGuard-ML",
     metrics: [
-      { label: "MAE", value: "-26%" },
-      { label: "R2", value: "+16%" },
+      { label: "Mean minority F1", value: "+28.2%" },
+      { label: "Accuracy", value: "+1.1%" },
     ],
     caseStudy: {
       overview: {
-        summary: "Built an ML monitoring platform with drift detection (KS-Test, Chi-Square) and an automated champion-challenger retraining pipeline, reducing MAE by 26% and improving R2 by 16%.",
-        problem: "ML models in production degrade over time as incoming data distributions shift.",
+        summary: "Built a model monitor and retraining pipeline that improved minority-class F1 by 28.2% on ELEC2.",
+        problem: "A model predicting electricity price movements can keep its overall accuracy while missing most examples of the less frequent class. How much does selective retraining help?",
         businessContext: "Automated drift monitoring and retraining help maintain model accuracy without manual intervention.",
-        technicalContext: "Implemented KS-Test and Chi-Square drift detection alongside an automated champion-challenger retraining pipeline backed by MongoDB.",
+        technicalContext: "I tested on 45,312 electricity market records in chronological order. I compared the retraining pipeline with a fixed model on the same 28 evaluation batches.",
       },
       architecture: {
-        visualPipeline: "Data → Drift Detection (KS-Test, Chi-Square) → Champion-Challenger Retraining → Updated Model",
+        visualPipeline: "Data → Drift Detection (KS test, PSI) → Compare before switching → Updated Model",
         componentBreakdown: [
-          "Monitoring Layer: Statistical drift detection using KS-Test and Chi-Square.",
-          "Storage Layer: MongoDB for storing monitoring and pipeline data.",
+          "Monitoring Layer: Statistical drift detection using the KS test and population stability index.",
+          "Storage Layer: PostgreSQL for storing monitoring and pipeline data.",
           "Retraining Pipeline: Automated champion-challenger evaluation and retraining workflow.",
         ],
         dataFlow: [
-          "Incoming data is evaluated for drift using KS-Test and Chi-Square.",
-          "Detected drift triggers the automated champion-challenger retraining pipeline.",
+          "Incoming data is evaluated for drift using the KS test and population stability index.",
+          "The pipeline trains a new model if more than half the features drift or accuracy falls more than five percentage points below the validation baseline.",
           "Challenger models are evaluated against the current champion before promotion.",
         ],
         infrastructure: {
           models: "Champion-Challenger ML models",
-          databases: "MongoDB",
+          databases: "PostgreSQL",
           caching: "None",
           apis: "Python MLOps pipeline",
         },
@@ -199,30 +199,30 @@ const rawProjects: Project[] = [
       ],
       technicalDecisions: [
         {
-          decision: "KS-Test & Chi-Square Drift Detection",
-          rationale: "Provides statistical drift checks for both continuous and categorical features.",
+          decision: "Use two checks for drift",
+          rationale: "Large samples can make small changes statistically significant. I paired the KS test with a minimum shift in the population stability index (PSI) to filter out small changes.",
         },
         {
-          decision: "Champion-Challenger Retraining",
-          rationale: "Compares newly trained challenger models against the current champion before promotion.",
+          decision: "Compare before switching",
+          rationale: "Recent data can be noisy. Only seven of the twelve retrained models beat the existing model and replaced it.",
         },
       ],
       implementation: {
-        backend: "Python, MongoDB",
+        backend: "Python, PostgreSQL",
         frontend: "N/A",
         infrastructure: "Automated MLOps retraining pipeline",
-        aiPipeline: "KS-Test, Chi-Square drift detection, and champion-challenger retraining",
+        aiPipeline: "KS test, PSI drift detection, and champion-challenger retraining",
       },
       results: [
         {
-          metric: "MAE",
-          value: "-26%",
-          context: "Reduction in Mean Absolute Error after automated retraining.",
+          metric: "Minority F1",
+          value: "+28.2%",
+          context: "Mean F1 increased from 0.4515 to 0.5789. This benchmark assumes labels are available immediately.",
         },
         {
-          metric: "R2",
-          value: "+16%",
-          context: "Improvement in R2 score from the champion-challenger pipeline.",
+          metric: "Accuracy",
+          value: "+1.1%",
+          context: "Mean accuracy rose from 69.88% to 70.64%. Accuracy alone would have obscured the improvement for the minority class.",
         },
       ],
       lessonsLearned: [
@@ -231,9 +231,9 @@ const rawProjects: Project[] = [
       futureImprovements: [],
       recruiterTakeaways: {
         aiEngineer: "Shows end-to-end ML monitoring and automated retraining workflows.",
-        mlEngineer: "Applies KS-Test, Chi-Square drift detection, and champion-challenger evaluation (MAE -26%, R2 +16%).",
+        mlEngineer: "Applies KS test, PSI drift detection, and champion-challenger evaluation (minority-class F1 +28.2%).",
         startupFounder: "Automates model monitoring and retraining to maintain model performance.",
-        softwareEngineer: "Integrates Python pipelines with MongoDB for structured MLOps tracking.",
+        softwareEngineer: "Integrates Python pipelines with PostgreSQL for structured MLOps tracking.",
       },
     },
   },
@@ -249,9 +249,9 @@ const rawProjects: Project[] = [
     caseStudy: {
       overview: {
         summary: "Full-stack app that analyses GitHub repositories, with a RAG chatbot, JWT authentication and Redis caching; deployed on Vercel and Railway.",
-        problem: "Developers need an interactive way to present their GitHub repositories and let visitors query project details.",
+        problem: "A recruiter might want to know which projects use a particular tool. Reading every README to find out takes time.",
         businessContext: "A repository analyzer paired with a RAG chatbot makes technical project history easier to explore.",
-        technicalContext: "Built with a Next.js frontend and FastAPI backend, using LangChain, FAISS, Gemini, and Groq (Llama 3.1), with JWT authentication and Redis caching.",
+        technicalContext: "I connected a Next.js dashboard to a FastAPI service that turns GitHub project data into searchable context for a chatbot.",
       },
       architecture: {
         visualPipeline: "GitHub Repositories → FastAPI + LangChain → FAISS → Gemini & Groq (Llama 3.1) → Next.js RAG Chatbot",
@@ -279,11 +279,11 @@ const rawProjects: Project[] = [
       technicalDecisions: [
         {
           decision: "Next.js + FastAPI Split",
-          rationale: "Separates the Next.js UI (deployed on Vercel) from the Python AI/RAG backend (deployed on Railway).",
+          rationale: "I kept the retrieval code in Python and deployed the Next.js interface separately so changes to the dashboard could ship independently.",
         },
         {
           decision: "JWT Authentication & Redis Caching",
-          rationale: "Protects user sessions with JWT and caches responses with Redis.",
+          rationale: "JWTs identify signed-in users. Redis stores repeated responses so the backend can skip redundant work.",
         },
       ],
       implementation: {
