@@ -209,7 +209,8 @@ footer p { margin-top: 18px; }
 .case { padding-block: 42px; }
 .case-head { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 6%; padding-block: 42px 62px; }
 .case-head h1, .error-page h1 { font-size: clamp(36px,4vw,60px); letter-spacing: -.055em; margin: 16px 0; }
-.case-head .primary, .error-page .primary { margin-top: 24px; }
+.case-links, .error-page .primary { margin-top: 24px; }
+.case-links { display: flex; flex-wrap: wrap; gap: 12px; }
 .case .art { border-radius: 18px; overflow: hidden; }
 .case .band { padding-block: 44px; }
 .case h2 { font-size: 30px; }
@@ -358,4 +359,13 @@ footer p { margin-top: 18px; }
 }
 @supports not (animation-timeline: view()) {
   .job, .project, .split > h2 { animation: none; }
+}
+.benchmark table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-variant-numeric: tabular-nums; }
+.benchmark caption { text-align: left; color: var(--muted); margin-bottom: 12px; }
+.benchmark th, .benchmark td { padding: 13px 8px; text-align: right; border-bottom: 1px solid var(--line); }
+.benchmark th:first-child { text-align: left; }
+.benchmark tbody tr:nth-child(2) { color: var(--blue); background: var(--surface); font-weight: 650; }
+@media (max-width: 520px) {
+  .benchmark table { font-size: 13px; }
+  .benchmark th, .benchmark td { padding: 12px 4px; }
 }

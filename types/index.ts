@@ -62,6 +62,8 @@ export interface Project {
     };
     results: {
       metric: string;
+      accuracy?: string;
+      f1?: string;
       value: string;
       context: string;
     }[];

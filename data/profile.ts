@@ -10,8 +10,8 @@ export const highlights = [
   {
     title: "DriftGuard-ML",
     category: "Machine learning operations",
-    summary: "My retraining pipeline improved minority-class F1 by 28.2% over a fixed model on the ELEC2 benchmark.",
-    tech: ["Python", "scikit-learn", "MLflow"],
+    summary: "I built a dashboard for testing model drift and tracking predictions. When training stopped halfway through, I made it resume from the last completed batch.",
+    tech: ["FastAPI", "scikit-learn", "PostgreSQL", "Streamlit"],
   },
   {
     title: "AI Portfolio Platform",

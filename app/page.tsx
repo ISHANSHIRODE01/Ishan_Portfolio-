@@ -28,7 +28,7 @@ export default function Home() {
           </div>
           <h1 id="identity">Ishan Shirode<span>.</span></h1>
           <p className="role">AI/ML Engineer &amp; Python Developer</p>
-          <p className="summary">I build Python APIs at Blackhole Infiverse. My projects include a search engine for 5,000+ research documents and a system that detects model drift.</p>
+          <p className="summary">I build Python APIs at Blackhole Infiverse. My projects include a search engine for 5,000+ research documents and a dashboard for monitoring model drift.</p>
           <div className="actions">
             <a href="#projects" className="primary">View projects <ArrowDownRight size={19} /></a>
             <a className="secondary" href="#contact">Get in touch <ArrowUpRight size={18}/></a>
@@ -50,7 +50,7 @@ export default function Home() {
               const h = highlights[project.id-1];
               return <article className="project" key={project.id}>
                 <ProjectArt id={project.id}/>
-                {project.id === 2 && <Link href="/projects/2#demo" className="demo-link">Try demo <ArrowUpRight size={15}/></Link>}
+                {project.liveLink && <a href={project.liveLink} className="demo-link" target="_blank" rel="noreferrer" aria-label={"Open "+h.title+" live app"}>Live app <ArrowUpRight size={15}/></a>}
                 <div className="project-info">
                   <div className="discipline">{h.category}</div>
                   <h3><Link href={"/projects/"+project.id}>{h.title}</Link></h3>

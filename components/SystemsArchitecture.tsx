@@ -67,20 +67,20 @@ const SystemsArchitecture = () => {
 
           {/* MLOps Pipeline */}
           <div className="p-8 rounded-2xl bg-black-200 border border-white/[0.1] relative overflow-hidden group">
-            <h3 className="text-2xl font-bold text-white mb-6">2. Automated MLOps (DriftGuard)</h3>
+            <h3 className="text-2xl font-bold text-white mb-6">2. DriftGuard benchmark</h3>
             <div className="flex flex-col gap-4 relative z-10">
               <div className="flex gap-4 items-center justify-center">
-                <NodeCard label="Live Ingestion" type="input" />
+                <NodeCard label="ELEC2 batches" type="input" />
                 <span className="text-white/50">→</span>
-                <NodeCard label="FastAPI Inference" type="process" />
+                <NodeCard label="Random forest" type="process" />
               </div>
               <div className="flex gap-4 items-center justify-center">
                 <span className="text-white/50">↓</span>
               </div>
               <div className="flex gap-4 items-center justify-center">
-                <NodeCard label="Prometheus Metrics" type="db" tooltip="Time-series DB tracking confidence scores, latency, and input distributions." />
+                <NodeCard label="PostgreSQL" type="db" tooltip="Stores batch scores, model versions and signed artifacts." />
                 <span className="text-white/50">→</span>
-                <NodeCard label="Drift Detector" type="model" tooltip="Calculates KS-Statistic on incoming feature batches. Triggers if p-value < 0.05." />
+                <NodeCard label="Drift Detector" type="model" tooltip="Combines statistical tests with a minimum shift in PSI." />
               </div>
               <div className="flex gap-4 items-center justify-center">
                 <span className="text-white/50">↓</span>
@@ -88,7 +88,7 @@ const SystemsArchitecture = () => {
               <div className="flex gap-4 items-center justify-center">
                 <NodeCard label="Alert Trigger" type="process" />
                 <span className="text-white/50">→</span>
-                <NodeCard label="Airflow Retraining" type="process" />
+                <NodeCard label="Two-batch evaluation" type="process" />
               </div>
             </div>
             <div className="absolute inset-0 bg-gradient-to-br from-matrix-100/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
