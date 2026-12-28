@@ -79,6 +79,7 @@ const rawProjects: Project[] = [
     img: "/rag_architecture_system.png",
     iconLists: ["FastAPI", "LangChain", "FAISS", "BM25"],
     link: "https://github.com/ISHANSHIRODE01/AI-Knowledge-Assistant-RAG-System-",
+    liveLink: "https://ai-knowledge-assistant-rag.onrender.com/",
     githubLink: "https://github.com/ISHANSHIRODE01/AI-Knowledge-Assistant-RAG-System-",
     metrics: [
       { label: "Documents", value: "5,000+" },
