@@ -31,6 +31,16 @@
 
 This is the personal portfolio of Ishan Shirode, an AI & Machine Learning Engineer specializing in Generative AI, NLP, and LLMs. The portfolio showcases various projects in artificial intelligence, machine learning, and web development.
 
+## Featured project
+
+The AI Knowledge Assistant streams research answers with passage-level citations.
+Its 48-question benchmark compares dense, hybrid, and reranked retrieval. Hybrid
+reached 100% Recall@6 at 14 ms p95 on the frozen 19-passage showcase corpus.
+
+[Case study](https://ishan-portfolio-two-psi.vercel.app/projects/1) ?
+[Live demo](https://ai-knowledge-assistant-rag.onrender.com/) ?
+[Source and benchmark](https://github.com/ISHANSHIRODE01/AI-Knowledge-Assistant-RAG)
+
 ## <a name="introduction">🤖 Introduction</a>
 
 This portfolio is built with Next.js for the user interface, Three.js for 3D elements, Framer Motion for animations, and styled with TailwindCSS. It showcases Ishan's expertise in AI/ML engineering through interactive projects and modern web technologies.

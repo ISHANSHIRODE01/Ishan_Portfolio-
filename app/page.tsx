@@ -28,7 +28,7 @@ export default function Home() {
           </div>
           <h1 id="identity">Ishan Shirode<span>.</span></h1>
           <p className="role">AI/ML Engineer &amp; Python Developer</p>
-          <p className="summary">I build Python APIs at Blackhole Infiverse. My projects include a search engine for 5,000+ research documents and a dashboard for monitoring model drift.</p>
+          <p className="summary">I build Python APIs at Blackhole Infiverse. My projects include a research assistant with verifiable citations and a dashboard for monitoring model drift.</p>
           <div className="actions">
             <a href="#projects" className="primary">View projects <ArrowDownRight size={19} /></a>
             <a className="secondary" href="#contact">Get in touch <ArrowUpRight size={18}/></a>

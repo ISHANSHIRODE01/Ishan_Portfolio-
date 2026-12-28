@@ -30,6 +30,7 @@ export interface Project {
   }[];
   githubLink?: string;
   liveLink?: string;
+  benchmarkLink?: string;
   architectureLink?: string;
   caseStudy?: {
     overview: {

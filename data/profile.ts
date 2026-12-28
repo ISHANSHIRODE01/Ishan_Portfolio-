@@ -4,8 +4,8 @@ export const highlights = [
   {
     title: "AI Knowledge Assistant",
     category: "Retrieval-augmented generation",
-    summary: "I paired keyword and semantic search to answer research questions with citations to the original papers.",
-    tech: ["FastAPI", "FAISS", "BM25", "LangChain"],
+    summary: "I built a research assistant that streams answers with clickable excerpts and paper links, and says when the sources lack evidence.",
+    tech: ["FastAPI", "React", "FAISS", "BM25"],
   },
   {
     title: "DriftGuard-ML",

@@ -37,6 +37,7 @@ export default function CaseStudy({params}: Props) {
           <div className="case-links">
             {project.liveLink && <a className="primary" href={project.liveLink} target="_blank" rel="noreferrer">Open live app <ArrowUpRight size={18}/></a>}
             <a className={project.liveLink ? "secondary" : "primary"} href={project.githubLink} target="_blank" rel="noreferrer"><Github size={18}/> View source</a>
+            {project.benchmarkLink && <a className="secondary" href={project.benchmarkLink} target="_blank" rel="noreferrer">Benchmark report <ArrowUpRight size={18}/></a>}
           </div>
         </div>
         <ProjectArt id={project.id}/>
