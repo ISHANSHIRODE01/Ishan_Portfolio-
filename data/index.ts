@@ -237,6 +237,7 @@ const rawProjects: Project[] = [
     img: "/council_llm_system.png",
     iconLists: ["Next.js", "FastAPI", "LangChain", "FAISS", "Gemini", "Groq (Llama 3.1)"],
     link: "https://github.com/ISHANSHIRODE01/AI-powered-portfolio-platform",
+    liveLink: "https://ishan-portfolio-web-y1w1.onrender.com/",
     githubLink: "https://github.com/ISHANSHIRODE01/AI-powered-portfolio-platform",
     metrics: [],
     caseStudy: {
